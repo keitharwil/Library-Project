@@ -1,8 +1,13 @@
 :root {
-    --background-color: #28301C;
-    --secondary-background-color: #323D25;
-    --third-color: #9A7E3B;
-    --font-color: #D2CF9A;
+  --background-color: rgb(235, 235, 216);
+  --secondary-background-color: rgb(99, 117, 69);
+  --third-color: rgb(69, 82, 48);
+  --fourth-color: rgb(155, 166, 133);
+  --fs-sm:   clamp(0.875rem, 0.5vw + 0.75rem, 1rem);
+  --fs-base: clamp(1rem, 1.2vw, 1.25rem);
+  --fs-md:   clamp(1.25rem, 1.5vw + 0.8rem, 1.75rem);
+  --fs-lg:   clamp(1.75rem, 2.5vw + 1rem, 2.5rem);
+  --fs-xl:   clamp(2.25rem, 4vw + 1rem, 4rem);
 }
 
 /* Apply box-sizing globally */
@@ -21,6 +26,7 @@ body {
   line-height: 1.5s;
   /* -webkit-font-smoothing: antialiased; */
   font-family: var(--primary-font);
+  font-size: var(--fs-base);
 }
 
 /* Responsive media defaults */
@@ -33,14 +39,24 @@ svg {
   max-width: 100%;
 }
 
+h1{
+  font-weight: 900;
+  font-size: var(--fs-lg);
+}
+
+h1.header {
+  margin: 8px 0 0 8px;
+}
+
 dialog {
-    margin: auto;
-    height: 19.5rem;
-    width: 30rem;
-    border: 4px var(--third-color) solid;
-    border-radius: 24px;
-    padding: 16px;
-    background-color: var(--font-color );
+  margin: auto;
+  height: fit-content;
+  width: 30rem;
+  border: 4px var(--third-color) solid;
+  border-radius: 24px;
+  padding: 16px;
+  background-color: var(--fourth-color );
+  box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
 }
 
 form {
@@ -50,10 +66,12 @@ form {
 }
 
 main {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     min-height: 100dvh;
     width: auto;
     background-color: var(--background-color);
+    gap: 8px;
 }
 
 button,
@@ -63,18 +81,18 @@ button,
     align-items: center;
     justify-content: center;
     border-radius: 100px;
-    border: 1px solid var(--font-color);
-    background-color: var(--font-color);
+    border: 1px solid var(--fourth-color);
+    background-color: var(--third-color);
     color: var(--background-color);
     cursor: pointer;
 }
 
 button:active {
     background-color: var(--secondary-background-color);
-    color: var(--font-color);
+    color: var(--fourth-color);
 }
 
-button > svg{
+button > svg {
     height: auto;
     width: 24px;
 }
@@ -84,20 +102,21 @@ button > h1 {
 }
 
 .add-btn {
-    position: fixed;
-    height: 3rem;
-    width: 10rem;
-    right: 1%;
-    bottom: 1%;
+  position: fixed;
+  height: 3rem;
+  width: 10rem;
+  right: 3%;
+  bottom: 3%;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
 }
 
 /* CUSTOM CHECKBOX */
 input.btn {
-  color: white;
+  color: var(--background-color);
+  font-weight: 700;
+  font-size: var(--fs-base);
   margin-top: 8px;
   padding: 12px;
-  background-color: var(--background-color);
-
 }
 
 input[type="checkbox"] {
@@ -140,4 +159,32 @@ input[type="checkbox"]:focus-visible {
 input[type="checkbox"]:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* CARDS SECTION */
+.card-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.card {
+  display: grid;
+  grid-template-columns: 1fr 1fr 8rem;
+  align-items: center;
+  padding: 0 8px 8px 8px;
+  margin: 0 8px;
+  border-radius: 8px;
+  background-color: var(--third-color);
+  box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
+}
+
+.card > div {
+  color: var(--background-color);
+}
+
+.card > div.checkbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
