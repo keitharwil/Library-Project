@@ -3,7 +3,7 @@ const addBookBtn = document.querySelector("#add-book");
 const form = document.querySelector("#bookForm");
 const bookAddDialog = document.querySelector("dialog");
 
-function Book(id, bookName, genre, author, read = false) {
+function Book(id, bookName = "unkwon", genre = "unknown", author = "unknown", read = false) {
     this.id = id;
     this.bookName = bookName;
     this.author = author;
@@ -25,6 +25,7 @@ function addBookToLibrary(e){
     const formValues = Array.from(formData, ([key, value]) => (value));
     formValues[3] === "true" ? formValues[3] = true : formValues[3] = false;
     const book = new Book(id, ...formValues);
+    
     myLibrary.push(book);
     displayBooks(myLibrary, book);
     e.target.reset();
@@ -52,7 +53,7 @@ function displayBooks(myLibrary, book) {
         
         const genreDiv = document.createElement('div');
         
-        const genreLabel = document.createElement('h3');
+        const genreLabel = document.createElement('h2');
         genreLabel.textContent = "Genre:";
         const genre = document.createElement('p')
         genre.textContent = element.genre;
@@ -76,6 +77,27 @@ function displayBooks(myLibrary, book) {
 
         isReadDiv.append(isReadLabel, isRead);
         newCard.appendChild(isReadDiv);
+
+        const removeItemDiv = document.createElement('div');
+        removeItemDiv.classList.add('remove');
+        
+        const removeBtn = document.createElement('button');
+
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "currentColor");
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', "path");
+        path.setAttribute(
+            "d",
+            "M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19M8,9H16V19H8V9M15.5,4L14.5,3H9.5L8.5,4H5V6H19V4H15.5Z"
+        );
+
+        svg.appendChild(path);
+        removeItemDiv.append(removeBtn);
+        removeBtn.append(svg);
+        newCard.append(removeItemDiv);
+
         parent.appendChild(newCard);
     });
 }
@@ -85,3 +107,7 @@ addBookBtn.addEventListener("click", () => {
 });
 
 form.addEventListener("submit", addBookToLibrary);
+
+const book = new Book(1, "Burger", "Tite", "Arwil", false);
+myLibrary.push(book);
+displayBooks(myLibrary, book);

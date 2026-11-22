@@ -167,11 +167,12 @@ input[type="checkbox"]:disabled {
   flex-direction: column;
   gap: 20px;
 }
+
 .card {
   display: grid;
-  grid-template-columns: 1fr 1fr 8rem;
+  grid-template-columns: 1fr 1fr 1fr 8rem;
   align-items: center;
-  padding: 0 8px 8px 8px;
+  padding: 0 8px 8px 12px;
   margin: 0 8px;
   border-radius: 8px;
   background-color: var(--third-color);
@@ -187,4 +188,22 @@ input[type="checkbox"]:disabled {
   flex-direction: column;
   align-items: center;
   gap: 8px;
+}
+
+.card > div.remove {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.card > div.remove > button {
+  flex: 1;
+  max-width: 2.5rem;
+  height: auto;
+  border: none;
+}
+
+.card > div.remove > button > svg {
+  height: auto;
+  width: 2.5rem;
+  color: rgb(255, 118, 118);
 }
