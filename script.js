@@ -83,6 +83,11 @@ function displayBooks(myLibrary, book) {
         
         const removeBtn = document.createElement('button');
 
+        removeBtn.addEventListener("click", () => {
+            deleteBook(newCard.id);
+            parent.removeChild(document.getElementById(`${newCard.id}`));
+        });
+        
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
         svg.setAttribute("viewBox", "0 0 24 24");
         svg.setAttribute("fill", "currentColor");
@@ -106,8 +111,9 @@ addBookBtn.addEventListener("click", () => {
     bookAddDialog.showModal();
 });
 
-form.addEventListener("submit", addBookToLibrary);
+function deleteBook(id) {
+    let index = myLibrary.findIndex(bookId => bookId.id === id);
+    myLibrary.splice(index, 1);
+}
 
-const book = new Book(1, "Burger", "Tite", "Arwil", false);
-myLibrary.push(book);
-displayBooks(myLibrary, book);
+form.addEventListener("submit", addBookToLibrary);
